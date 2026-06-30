@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realidad Aumentada - Afiche Interactivo</title>
+    <!-- Cargamos las librerías gratuitas de Realidad Aumentada: A-Frame y MindAR -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body style="margin: 0px; overflow: hidden">
+    <!-- Escena AR principal. Apunta a tu archivo de marcadores targets.mind -->
+    <a-scene
+      mindar-image="imageTargetSrc: ./targets.mind;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-camera
+        position="0 0 0"
+        look-controls="enabled: false"
+      ></a-camera>
+
+      <!-- Aquí colocamos todo el contenido digital que aparecerá sobre el afiche (targetIndex: 0) -->
+      <a-entity mindar-image-target="targetIndex: 0">
+        
+        <!-- ============================================ -->
+        <!-- TEXTOS EN REALIDAD AUMENTADA -->
+        <!-- Posiciones (X, Y, Z) ajustadas para flotar sobre las cajas azules -->
+        <!-- ============================================ -->
+
+        <!-- 1. Cerca de "tu inseguridad" -->
+        <a-text
+          value="Te puede interesar"
+          color="#FF0000"
+          align="center"
+          position="-0.3 0.6 0.1"
+          scale="0.6 0.6 0.6"
+          font="aileronsemibold"
+        ></a-text>
+
+        <!-- 2. Cerca de "TIEMPO DE ATENCION" -->
+        <a-text
+          value="Personas como vos compraron esto"
+          color="#FF0000"
+          align="center"
+          position="-0.4 0.2 0.1"
+          scale="0.5 0.5 0.5"
+          font="aileronsemibold"
+        ></a-text>
+
+        <!-- 3. Cerca de "EXPOSICION" -->
+        <a-text
+          value="No te pierdas esta oferta"
+          color="#FF0000"
+          align="center"
+          position="0.5 0.3 0.1"
+          scale="0.6 0.6 0.6"
+          font="aileronsemibold"
+        ></a-text>
+
+        <!-- 4. Cerca de "distorsión" -->
+        <a-text
+          value="Mejora tu apariencia"
+          color="#FF0000"
+          align="center"
+          position="0.3 0.6 0.1"
+          scale="0.6 0.6 0.6"
+          font="aileronsemibold"
+        ></a-text>
+
+        <!-- 5. Flotando en el centro -->
+        <a-text
+          value="Podrias verte mejor"
+          color="#FF0000"
+          align="center"
+          position="0 0.1 0.15"
+          scale="0.7 0.7 0.7"
+          font="aileronsemibold"
+        ></a-text>
+
+        <!-- 6. Cerca de "HORAS EN PANTALLA" -->
+        <a-text
+          value="Te falta esto"
+          color="#FF0000"
+          align="center"
+          position="-0.6 -0.1 0.1"
+          scale="0.6 0.6 0.6"
+          font="aileronsemibold"
+        ></a-text>
+
+        <!-- 7. Cerca de "Recomendado para vos" -->
+        <a-text
+          value="Recomendado para vos"
+          color="#FF0000"
+          align="center"
+          position="0.1 -0.4 0.1"
+          scale="0.6 0.6 0.6"
+          font="aileronsemibold"
+        ></a-text>
+
+        <!-- ============================================ -->
+        <!-- EFECTOS DE SOMBRA Y DISTORSIÓN (OPCIONAL) -->
+        <!-- Un pequeño cubo rojo para darle profundidad -->
+        <a-box color="red" position="0.2 -0.2 0.05" scale="0.1 0.1 0.1" opacity="0.3"></a-box>
+
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
